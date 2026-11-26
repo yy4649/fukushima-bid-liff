@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>通知条件設定（LIFF確認用）</title>
+  <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 18px 14px 48px;
+      font-family: sans-serif;
+      font-size: 18px;
+      line-height: 1.5;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    .card {
+      width: 100%;
+      max-width: 640px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      border-radius: 18px;
+      padding: 24px 18px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+    h1 { margin: 0 0 8px; font-size: 24px; text-align: center; }
+    .status {
+      margin-bottom: 16px;
+      padding: 12px;
+      border-radius: 10px;
+      background-color: #eff6ff;
+      color: #1e40af;
+      font-size: 15px;
+      font-weight: 700;
+      word-break: break-all;
+    }
+    .log-box {
+      margin-bottom: 20px;
+      padding: 12px;
+      border-radius: 10px;
+      background-color: #0f172a;
+      color: #e2e8f0;
+      font-size: 13px;
+      white-space: pre-wrap;
+      word-break: break-all;
+      min-height: 90px;
+    }
+    .block { margin-bottom: 20px; }
+    .label { display: block; margin-bottom: 8px; font-size: 18px; font-weight: 700; }
+    input[type="text"] {
+      width: 100%;
+      min-height: 52px;
+      padding: 10px 14px;
+      font-size: 18px;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+    }
+    .btn-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .select-btn {
+      min-height: 54px;
+      padding: 10px;
+      font-size: 18px;
+      font-weight: 700;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      background-color: #ffffff;
+      color: #0f172a;
+      cursor: pointer;
+    }
+    .select-btn.active {
+      background-color: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+    }
+    .submit-btn {
+      width: 100%;
+      min-height: 60px;
+      padding: 12px 16px;
+      font-size: 20px;
+      font-weight: 700;
+      border: none;
+      border-radius: 14px;
+      background-color: #16a34a;
+      color: #ffffff;
+      cursor: pointer;
+    }
+    .msg {
+      margin-top: 14px;
+      font-size: 17px;
+      font-weight: 700;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>通知条件を設定</h1>
+    <div class="status" id="statusBox">LIFF初期化中...</div>
+    <div class="log-box" id="logBox">ログ:\n</div>
+
+    <form id="settingForm">
+      <div class="block">
+        <label class="label" for="companyName">お名前・会社名</label>
+        <input type="text" id="companyName" placeholder="例：〇〇建設" required />
+      </div>
+
+      <div class="block">
+        <span class="label">希望自治体</span>
+        <div class="btn-grid" id="regionGroup">
+          <button type="button" class="select-btn" data-value="福島市">福島市</button>
+          <button type="button" class="select-btn" data-value="郡山市">郡山市</button>
+          <button type="button" class="select-btn" data-value="いわき市">いわき市</button>
+          <button type="button" class="select-btn" data-value="会津若松市">会津若松市</button>
+        </div>
+      </div>
+
+      <div class="block">
+        <span class="label">希望業種</span>
+        <div class="btn-grid" id="categoryGroup">
+          <button type="button" class="select-btn" data-value="土木">土木</button>
+          <button type="button" class="select-btn" data-value="建築">建築</button>
+          <button type="button" class="select-btn" data-value="電気">電気</button>
+          <button type="button" class="select-btn" data-value="管">管</button>
+          <button type="button" class="select-btn" data-value="水道">水道</button>
+          <button type="button" class="select-btn" data-value="全業種">全業種</button>
+        </div>
+      </div>
+
+      <button type="submit" class="submit-btn" id="submitBtn">登録する</button>
+      <div class="msg" id="msgArea"></div>
+    </form>
+  </div>
+
+  <script>
+    var GAS_URL = "https://script.google.com/macros/s/AKfycby66zMR6qcdkOMqxmhE33q_Rg75r8LsJll36g5FTXhJs0ZJ0v5Kg5BEhE4iUp5AeyPE/exec";
+    var LIFF_ID = "2011925140-dikFZAsB";
+    var detectedUserId = "";
+
+    var statusBox = document.getElementById("statusBox");
+    var logBox = document.getElementById("logBox");
+
+    function addLog(text) {
+      var now = new Date().toLocaleTimeString("ja-JP");
+      logBox.textContent += "[" + now + "] " + text + "\n";
+    }
+
+    document.querySelectorAll(".select-btn").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        btn.classList.toggle("active");
+      });
+    });
+
+    function getSelected(groupId) {
+      var list = [];
+      document.querySelectorAll("#" + groupId + " .select-btn.active").forEach(function(btn) {
+        list.push(btn.getAttribute("data-value"));
+      });
+      return list;
+    }
+
+    function initLiffOnly() {
+      if (typeof liff === "undefined") {
+        statusBox.textContent = "LIFF SDK 未読み込み";
+        statusBox.style.backgroundColor = "#fee2e2";
+        statusBox.style.color = "#991b1b";
+        addLog("ERROR: typeof liff === 'undefined'");
+        return;
+      }
+
+      addLog("liff.init 開始: " + LIFF_ID);
+      liff.init({ liffId: LIFF_ID })
+        .then(function() {
+          addLog("liff.init 成功 / isInClient=" + liff.isInClient() + " / isLoggedIn=" + liff.isLoggedIn());
+          if (!liff.isLoggedIn()) {
+            addLog("未ログインのため liff.login() を呼び出し");
+            statusBox.textContent = "LINEログインへ移動中...";
+            liff.login();
+            return null;
+          }
+          addLog("liff.getProfile() 呼び出し");
+          return liff.getProfile();
+        })
+        .then(function(profile) {
+          if (!profile) return;
+          addLog("getProfile 成功: displayName=" + profile.displayName);
+          if (profile.userId) {
+            detectedUserId = profile.userId;
+            statusBox.textContent = "取得OK: " + profile.userId;
+            statusBox.style.backgroundColor = "#dcfce7";
+            statusBox.style.color = "#166534";
+          } else {
+            statusBox.textContent = "プロフィール取得済だが userId が空";
+            statusBox.style.backgroundColor = "#fef3c7";
+            statusBox.style.color = "#92400e";
+          }
+        })
+        .catch(function(err) {
+          var errMsg = (err && (err.code || err.message)) ? (err.code || "") + " " + (err.message || "") : String(err);
+          statusBox.textContent = "LIFFエラー発生";
+          statusBox.style.backgroundColor = "#fee2e2";
+          statusBox.style.color = "#991b1b";
+          addLog("CATCH ERROR: " + errMsg);
+        });
+    }
+
+    initLiffOnly();
+
+    document.getElementById("settingForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      var name = document.getElementById("companyName").value.trim();
+      var regions = getSelected("regionGroup");
+      var categories = getSelected("categoryGroup");
+      var msgArea = document.getElementById("msgArea");
+      var submitBtn = document.getElementById("submitBtn");
+
+      if (!name || regions.length === 0 || categories.length === 0) {
+        msgArea.style.color = "#dc2626";
+        msgArea.textContent = "会社名・自治体・業種を選択してください。";
+        return;
+      }
+
+      submitBtn.disabled = true;
+      msgArea.style.color = "#1e40af";
+      msgArea.textContent = "送信中... (userId: " + (detectedUserId ? "あり" : "なし") + ")";
+      addLog("POST送信開始 userId=" + (detectedUserId || "(空)"));
+
+      fetch(GAS_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          userId: detectedUserId,
+          name: name,
+          company: name,
+          regions: regions,
+          categories: categories
+        })
+      }).then(function() {
+        submitBtn.disabled = false;
+        msgArea.style.color = "#16a34a";
+        msgArea.textContent = "送信完了";
+        addLog("POST送信完了");
+      }).catch(function(err) {
+        submitBtn.disabled = false;
+        msgArea.style.color = "#dc2626";
+        msgArea.textContent = "送信エラー";
+        addLog("POST ERROR: " + String(err));
+      });
+    });
+  </script>
+</body>
+</html>
