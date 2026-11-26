@@ -1,0 +1,1 @@
+# fukushima-bid-liff
