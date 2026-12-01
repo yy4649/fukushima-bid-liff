@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>通知条件設定（LIFF確認用）</title>
+  <title>通知条件設定</title>
   <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
   <style>
     * { box-sizing: border-box; }
@@ -25,28 +25,7 @@
       padding: 24px 18px;
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
     }
-    h1 { margin: 0 0 8px; font-size: 24px; text-align: center; }
-    .status {
-      margin-bottom: 16px;
-      padding: 12px;
-      border-radius: 10px;
-      background-color: #eff6ff;
-      color: #1e40af;
-      font-size: 15px;
-      font-weight: 700;
-      word-break: break-all;
-    }
-    .log-box {
-      margin-bottom: 20px;
-      padding: 12px;
-      border-radius: 10px;
-      background-color: #0f172a;
-      color: #e2e8f0;
-      font-size: 13px;
-      white-space: pre-wrap;
-      word-break: break-all;
-      min-height: 90px;
-    }
+    h1 { margin: 0 0 20px; font-size: 24px; text-align: center; }
     .block { margin-bottom: 20px; }
     .label { display: block; margin-bottom: 8px; font-size: 18px; font-weight: 700; }
     input[type="text"] {
@@ -90,6 +69,10 @@
       color: #ffffff;
       cursor: pointer;
     }
+    .submit-btn:disabled {
+      background-color: #94a3b8;
+      cursor: not-allowed;
+    }
     .msg {
       margin-top: 14px;
       font-size: 17px;
@@ -101,8 +84,6 @@
 <body>
   <div class="card">
     <h1>通知条件を設定</h1>
-    <div class="status" id="statusBox">LIFF初期化中...</div>
-    <div class="log-box" id="logBox">ログ:\n</div>
 
     <form id="settingForm">
       <div class="block">
@@ -138,17 +119,9 @@
   </div>
 
   <script>
-    var GAS_URL = "https://script.google.com/macros/s/AKfycbwYKIzXWsx4Oo4ue5Nu-xpUxmYVJksjXk16lejwMaVKSmtqs1J1G-pnueGgTurgQ3pG/exec";
+    var GAS_URL = "https://script.google.com/macros/s/AKfycbx6BL7YeTV47jO7fJp2GHFX6_TOfpgpt14PpqNXGpEXOuTxtH4Kgyoydt8Vo1lOzuNb/exec";
     var LIFF_ID = "2011925140-dikFZAsB";
     var detectedUserId = "";
-
-    var statusBox = document.getElementById("statusBox");
-    var logBox = document.getElementById("logBox");
-
-    function addLog(text) {
-      var now = new Date().toLocaleTimeString("ja-JP");
-      logBox.textContent += "[" + now + "] " + text + "\n";
-    }
 
     document.querySelectorAll(".select-btn").forEach(function(btn) {
       btn.addEventListener("click", function() {
@@ -166,46 +139,25 @@
 
     function initLiffOnly() {
       if (typeof liff === "undefined") {
-        statusBox.textContent = "LIFF SDK 未読み込み";
-        statusBox.style.backgroundColor = "#fee2e2";
-        statusBox.style.color = "#991b1b";
-        addLog("ERROR: typeof liff === 'undefined'");
         return;
       }
 
-      addLog("liff.init 開始: " + LIFF_ID);
       liff.init({ liffId: LIFF_ID })
         .then(function() {
-          addLog("liff.init 成功 / isInClient=" + liff.isInClient() + " / isLoggedIn=" + liff.isLoggedIn());
           if (!liff.isLoggedIn()) {
-            addLog("未ログインのため liff.login() を呼び出し");
-            statusBox.textContent = "LINEログインへ移動中...";
             liff.login();
             return null;
           }
-          addLog("liff.getProfile() 呼び出し");
           return liff.getProfile();
         })
         .then(function(profile) {
           if (!profile) return;
-          addLog("getProfile 成功: displayName=" + profile.displayName);
           if (profile.userId) {
             detectedUserId = profile.userId;
-            statusBox.textContent = "取得OK: " + profile.userId;
-            statusBox.style.backgroundColor = "#dcfce7";
-            statusBox.style.color = "#166534";
-          } else {
-            statusBox.textContent = "プロフィール取得済だが userId が空";
-            statusBox.style.backgroundColor = "#fef3c7";
-            statusBox.style.color = "#92400e";
           }
         })
-        .catch(function(err) {
-          var errMsg = (err && (err.code || err.message)) ? (err.code || "") + " " + (err.message || "") : String(err);
-          statusBox.textContent = "LIFFエラー発生";
-          statusBox.style.backgroundColor = "#fee2e2";
-          statusBox.style.color = "#991b1b";
-          addLog("CATCH ERROR: " + errMsg);
+        .catch(function() {
+          // 画面にはエラーを出さず裏側で処理
         });
     }
 
@@ -227,8 +179,7 @@
 
       submitBtn.disabled = true;
       msgArea.style.color = "#1e40af";
-      msgArea.textContent = "送信中... (userId: " + (detectedUserId ? "あり" : "なし") + ")";
-      addLog("POST送信開始 userId=" + (detectedUserId || "(空)"));
+      msgArea.textContent = "登録中...";
 
       fetch(GAS_URL, {
         method: "POST",
@@ -242,15 +193,21 @@
           categories: categories
         })
       }).then(function() {
-        submitBtn.disabled = false;
         msgArea.style.color = "#16a34a";
-        msgArea.textContent = "送信完了";
-        addLog("POST送信完了");
-      }).catch(function(err) {
+        msgArea.textContent = "登録が完了しました";
+
+        // LINEアプリ内なら少し間を置いて自動で画面を閉じる
+        setTimeout(function() {
+          if (typeof liff !== "undefined" && liff.isInClient()) {
+            liff.closeWindow();
+          } else {
+            submitBtn.disabled = false;
+          }
+        }, 600);
+      }).catch(function() {
         submitBtn.disabled = false;
         msgArea.style.color = "#dc2626";
-        msgArea.textContent = "送信エラー";
-        addLog("POST ERROR: " + String(err));
+        msgArea.textContent = "送信エラーが発生しました。もう一度お試しください。";
       });
     });
   </script>
