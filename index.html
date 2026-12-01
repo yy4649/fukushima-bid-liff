@@ -65,7 +65,7 @@
     .select-btn {
       min-height: 54px;
       padding: 10px;
-      font-size: 18px;
+      font-size: 16px;
       font-weight: 700;
       border: 2px solid #cbd5e1;
       border-radius: 12px;
@@ -123,12 +123,12 @@
       <div class="block">
         <span class="label">希望業種</span>
         <div class="btn-grid" id="categoryGroup">
-          <button type="button" class="select-btn" data-value="土木">土木</button>
-          <button type="button" class="select-btn" data-value="建築">建築</button>
-          <button type="button" class="select-btn" data-value="電気">電気</button>
-          <button type="button" class="select-btn" data-value="管">管</button>
-          <button type="button" class="select-btn" data-value="水道">水道</button>
-          <button type="button" class="select-btn" data-value="全業種">全業種</button>
+          <button type="button" class="select-btn" data-value="土木工事">土木工事</button>
+          <button type="button" class="select-btn" data-value="建築工事">建築工事</button>
+          <button type="button" class="select-btn" data-value="水道・管工事">水道・管工事</button>
+          <button type="button" class="select-btn" data-value="電気・通信工事">電気・通信工事</button>
+          <button type="button" class="select-btn" data-value="測量・設計・コンサル">測量・設計・コンサル</button>
+          <button type="button" class="select-btn" data-value="その他（維持管理・委託・物品）">その他（維持管理・委託・物品）</button>
         </div>
       </div>
 
@@ -138,7 +138,7 @@
   </div>
 
   <script>
-    var GAS_URL = "https://script.google.com/macros/s/AKfycby66zMR6qcdkOMqxmhE33q_Rg75r8LsJll36g5FTXhJs0ZJ0v5Kg5BEhE4iUp5AeyPE/exec";
+    var GAS_URL = "https://script.google.com/macros/s/AKfycbwYKIzXWsx4Oo4ue5Nu-xpUxmYVJksjXk16lejwMaVKSmtqs1J1G-pnueGgTurgQ3pG/exec";
     var LIFF_ID = "2011925140-dikFZAsB";
     var detectedUserId = "";
 
@@ -233,7 +233,7 @@
       fetch(GAS_URL, {
         method: "POST",
         mode: "no-cors",
-        headers: { "Content-Type": "text/plain;charset=utf-8"},
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           userId: detectedUserId,
           name: name,
