@@ -3,213 +3,367 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>通知条件設定</title>
+  <title>通知条件の設定</title>
   <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
   <style>
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 18px 14px 48px;
-      font-family: sans-serif;
+      padding: 16px 14px 54px;
+      font-family: "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
       font-size: 18px;
       line-height: 1.5;
       background-color: #f1f5f9;
       color: #0f172a;
     }
-    .card {
+    .container {
       width: 100%;
       max-width: 640px;
       margin: 0 auto;
+    }
+    /* 上部ステータス表示カード */
+    .status-banner {
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+    .status-active {
+      background-color: #ecfdf5;
+      border: 2px solid #6ee7b7;
+      color: #065f46;
+    }
+    .status-paused {
+      background-color: #fef2f2;
+      border: 2px solid #fca5a5;
+      color: #991b1b;
+    }
+    .status-new {
+      background-color: #eff6ff;
+      border: 2px solid #93c5fd;
+      color: #1e3a8a;
+    }
+    .status-title {
+      font-weight: 700;
+      font-size: 17px;
+      display: block;
+    }
+    .status-sub {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+    .card {
       background-color: #ffffff;
       border-radius: 18px;
-      padding: 24px 18px;
+      padding: 22px 18px;
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
     }
-    h1 { margin: 0 0 20px; font-size: 24px; text-align: center; }
-    .block { margin-bottom: 20px; }
-    .label { display: block; margin-bottom: 8px; font-size: 18px; font-weight: 700; }
-    input[type="text"] {
+    h1 {
+      margin: 0 0 18px;
+      font-size: 23px;
+      text-align: center;
+      color: #1e3a8a;
+    }
+    .section {
+      margin-bottom: 24px;
+    }
+    .section-title {
+      display: block;
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #0f172a;
+    }
+    .text-input {
       width: 100%;
-      min-height: 52px;
-      padding: 10px 14px;
+      min-height: 54px;
+      padding: 12px 14px;
       font-size: 18px;
       border: 2px solid #cbd5e1;
       border-radius: 12px;
+      background-color: #ffffff;
     }
-    .btn-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
+    .text-input:focus {
+      outline: none;
+      border-color: #2563eb;
+    }
+    .check-list {
+      display: flex;
+      flex-direction: column;
       gap: 10px;
     }
-    .select-btn {
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
       min-height: 54px;
-      padding: 10px;
-      font-size: 16px;
-      font-weight: 700;
+      padding: 12px 14px;
       border: 2px solid #cbd5e1;
       border-radius: 12px;
       background-color: #ffffff;
-      color: #0f172a;
       cursor: pointer;
+      font-size: 18px;
+      font-weight: 600;
+      user-select: none;
     }
-    .select-btn.active {
-      background-color: #2563eb;
+    .check-item:has(input:checked) {
       border-color: #2563eb;
-      color: #ffffff;
+      background-color: #eff6ff;
+      color: #1e3a8a;
+    }
+    .check-item input[type="checkbox"],
+    .check-item input[type="radio"] {
+      width: 24px;
+      height: 24px;
+      accent-color: #2563eb;
+      flex-shrink: 0;
+    }
+    .status-toggle-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .status-radio {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 52px;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      background-color: #ffffff;
+    }
+    .status-radio:has(input[value="有効"]:checked) {
+      border-color: #16a34a;
+      background-color: #f0fdf4;
+      color: #166534;
+    }
+    .status-radio:has(input[value="無効"]:checked) {
+      border-color: #dc2626;
+      background-color: #fef2f2;
+      color: #991b1b;
     }
     .submit-btn {
       width: 100%;
       min-height: 60px;
-      padding: 12px 16px;
+      margin-top: 8px;
       font-size: 20px;
       font-weight: 700;
+      color: #ffffff;
+      background-color: #2563eb;
       border: none;
       border-radius: 14px;
-      background-color: #16a34a;
-      color: #ffffff;
       cursor: pointer;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
     }
     .submit-btn:disabled {
       background-color: #94a3b8;
-      cursor: not-allowed;
+      box-shadow: none;
     }
-    .msg {
-      margin-top: 14px;
-      font-size: 17px;
-      font-weight: 700;
+    .loading-text {
       text-align: center;
+      font-size: 15px;
+      color: #64748b;
+      margin-bottom: 12px;
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>通知条件を設定</h1>
-
-    <form id="settingForm">
-      <div class="block">
-        <label class="label" for="companyName">お名前・会社名</label>
-        <input type="text" id="companyName" placeholder="例：〇〇建設" required />
+  <div class="container">
+    <!-- 上部ステータス表示 -->
+    <div id="statusBanner" class="status-banner status-new">
+      <div>
+        <span id="statusTitle" class="status-title">新規登録（1か月無料お試し）</span>
+        <span id="statusSub" class="status-sub">条件を選んで「保存する」を押してください</span>
       </div>
+    </div>
 
-      <div class="block">
-        <span class="label">希望自治体</span>
-        <div class="btn-grid" id="regionGroup">
-          <button type="button" class="select-btn" data-value="福島市">福島市</button>
-          <button type="button" class="select-btn" data-value="郡山市">郡山市</button>
-          <button type="button" class="select-btn" data-value="いわき市">いわき市</button>
-          <button type="button" class="select-btn" data-value="会津若松市">会津若松市</button>
+    <div class="card">
+      <h1>通知条件の設定</h1>
+      <div id="loadingMsg" class="loading-text">登録情報を確認しています...</div>
+
+      <form id="settingsForm">
+        <!-- 1. 会社名 -->
+        <div class="section">
+          <label class="section-title" for="companyName">1. 会社名（または屋号）</label>
+          <input type="text" id="companyName" class="text-input" placeholder="例：〇〇建設株式会社" required />
         </div>
-      </div>
 
-      <div class="block">
-        <span class="label">希望業種</span>
-        <div class="btn-grid" id="categoryGroup">
-          <button type="button" class="select-btn" data-value="土木工事">土木工事</button>
-          <button type="button" class="select-btn" data-value="建築工事">建築工事</button>
-          <button type="button" class="select-btn" data-value="水道・管工事">水道・管工事</button>
-          <button type="button" class="select-btn" data-value="電気・通信工事">電気・通信工事</button>
-          <button type="button" class="select-btn" data-value="測量・設計・コンサル">測量・設計・コンサル</button>
-          <button type="button" class="select-btn" data-value="その他（維持管理・委託・物品）">その他（維持管理・委託・物品）</button>
+        <!-- 2. 希望地域 -->
+        <div class="section">
+          <span class="section-title">2. 希望する自治体（複数選択可）</span>
+          <div class="check-list">
+            <label class="check-item"><input type="checkbox" name="region" value="福島市" /> 福島市</label>
+            <label class="check-item"><input type="checkbox" name="region" value="伊達市" /> 伊達市</label>
+            <label class="check-item"><input type="checkbox" name="region" value="郡山市" /> 郡山市</label>
+          </div>
         </div>
-      </div>
 
-      <button type="submit" class="submit-btn" id="submitBtn">登録する</button>
-      <div class="msg" id="msgArea"></div>
-    </form>
+        <!-- 3. 希望業種 -->
+        <div class="section">
+          <span class="section-title">3. 希望する業種（複数選択可）</span>
+          <div class="check-list">
+            <label class="check-item"><input type="checkbox" name="category" value="土木工事" /> 土木工事</label>
+            <label class="check-item"><input type="checkbox" name="category" value="建築工事" /> 建築工事</label>
+            <label class="check-item"><input type="checkbox" name="category" value="水道・管工事" /> 水道・管工事</label>
+            <label class="check-item"><input type="checkbox" name="category" value="電気・通信工事" /> 電気・通信工事</label>
+            <label class="check-item"><input type="checkbox" name="category" value="測量・設計・コンサル" /> 測量・設計・コンサル</label>
+            <label class="check-item"><input type="checkbox" name="category" value="その他（維持管理・委託・物品）" /> その他（維持管理・委託・物品）</label>
+          </div>
+        </div>
+
+        <!-- 4. 配信状態 -->
+        <div class="section">
+          <span class="section-title">4. LINE通知の受け取り設定</span>
+          <div class="status-toggle-group">
+            <label class="status-radio">
+              <input type="radio" name="deliveryStatus" value="有効" checked /> 配信を受け取る
+            </label>
+            <label class="status-radio">
+              <input type="radio" name="deliveryStatus" value="無効" /> 一時停止する
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" id="submitBtn" class="submit-btn">この内容で保存する</button>
+      </form>
+    </div>
   </div>
 
   <script>
-    var GAS_URL = "https://script.google.com/macros/s/AKfycbzb4UQIf7AGgYW2O-6_nNBN8U9zmDqWsztt3zFoZ_1Pg2U308tAS4y_Y2O5iSu6jNh_/exec";
-    var LIFF_ID = "2011925140-dikFZAsB";
-    var detectedUserId = "";
+    const LIFF_ID = "2011925140-dikFZAsB";
+    let currentUserId = "";
 
-    document.querySelectorAll(".select-btn").forEach(function(btn) {
-      btn.addEventListener("click", function() {
-        btn.classList.toggle("active");
-      });
-    });
+    async function initApp() {
+      const loadingEl = document.getElementById("loadingMsg");
+      try {
+        await liff.init({ liffId: LIFF_ID });
+        if (!liff.isLoggedIn()) {
+          liff.login();
+          return;
+        }
+        const profile = await liff.getProfile();
+        currentUserId = profile.userId;
 
-    function getSelected(groupId) {
-      var list = [];
-      document.querySelectorAll("#" + groupId + " .select-btn.active").forEach(function(btn) {
-        list.push(btn.getAttribute("data-value"));
-      });
-      return list;
+        // サーバー側から既存の登録情報を取得して画面に反映
+        google.script.run
+          .withSuccessHandler(function(res) {
+            loadingEl.style.display = "none";
+            if (res && res.found) {
+              applyExistingData(res);
+            }
+          })
+          .withFailureHandler(function() {
+            loadingEl.style.display = "none";
+          })
+          .getUserProfile(currentUserId);
+
+      } catch (err) {
+        loadingEl.style.display = "none";
+      }
     }
 
-    function initLiffOnly() {
-      if (typeof liff === "undefined") {
-        return;
+    function applyExistingData(data) {
+      if (data.company) {
+        document.getElementById("companyName").value = data.company;
       }
-
-      liff.init({ liffId: LIFF_ID })
-        .then(function() {
-          if (!liff.isLoggedIn()) {
-            liff.login();
-            return null;
-          }
-          return liff.getProfile();
-        })
-        .then(function(profile) {
-          if (!profile) return;
-          if (profile.userId) {
-            detectedUserId = profile.userId;
-          }
-        })
-        .catch(function() {
-          // 画面にはエラーを出さず裏側で処理
+      if (Array.isArray(data.regions)) {
+        document.querySelectorAll('input[name="region"]').forEach(cb => {
+          cb.checked = data.regions.includes(cb.value);
         });
+      }
+      if (Array.isArray(data.categories)) {
+        document.querySelectorAll('input[name="category"]').forEach(cb => {
+          cb.checked = data.categories.includes(cb.value);
+        });
+      }
+      if (data.status) {
+        const radio = document.querySelector(`input[name="deliveryStatus"][value="${data.status}"]`);
+        if (radio) radio.checked = true;
+      }
+
+      // 上部ステータス表示の更新
+      const banner = document.getElementById("statusBanner");
+      const titleEl = document.getElementById("statusTitle");
+      const subEl = document.getElementById("statusSub");
+
+      if (data.status === "無効") {
+        banner.className = "status-banner status-paused";
+        titleEl.textContent = "現在：配信停止中";
+        subEl.textContent = "再開する場合は「配信を受け取る」を選んで保存してください";
+      } else {
+        banner.className = "status-banner status-active";
+        if (data.trialDaysLeft !== null && data.trialDaysLeft > 0) {
+          titleEl.textContent = `配信中（無料お試し：残り ${data.trialDaysLeft} 日）`;
+          subEl.textContent = `登録日：${data.regDate}`;
+        } else {
+          titleEl.textContent = "現在：配信有効（稼働中）";
+          subEl.textContent = data.regDate ? `登録日：${data.regDate}` : "ご希望の条件で新着をお届けしています";
+        }
+      }
     }
 
-    initLiffOnly();
-
-    document.getElementById("settingForm").addEventListener("submit", function(e) {
+    document.getElementById("settingsForm").addEventListener("submit", function(e) {
       e.preventDefault();
-      var name = document.getElementById("companyName").value.trim();
-      var regions = getSelected("regionGroup");
-      var categories = getSelected("categoryGroup");
-      var msgArea = document.getElementById("msgArea");
-      var submitBtn = document.getElementById("submitBtn");
 
-      if (!name || regions.length === 0 || categories.length === 0) {
-        msgArea.style.color = "#dc2626";
-        msgArea.textContent = "会社名・自治体・業種を選択してください。";
+      const company = document.getElementById("companyName").value.trim();
+      const regions = Array.from(document.querySelectorAll('input[name="region"]:checked')).map(el => el.value);
+      const categories = Array.from(document.querySelectorAll('input[name="category"]:checked')).map(el => el.value);
+      const status = document.querySelector('input[name="deliveryStatus"]:checked').value;
+
+      if (!company) {
+        alert("会社名を入力してください。");
+        return;
+      }
+      if (regions.length === 0) {
+        alert("希望する自治体を1つ以上選んでください。");
+        return;
+      }
+      if (categories.length === 0) {
+        alert("希望する業種を1つ以上選んでください。");
         return;
       }
 
-      submitBtn.disabled = true;
-      msgArea.style.color = "#1e40af";
-      msgArea.textContent = "登録中...";
+      const btn = document.getElementById("submitBtn");
+      btn.disabled = true;
+      btn.textContent = "保存しています...";
 
-      fetch(GAS_URL, {
+      const payload = JSON.stringify({
+        userId: currentUserId,
+        company: company,
+        regions: regions,
+        categories: categories,
+        status: status
+      });
+
+      // Apps ScriptのdoPostへ直接送信（または同じWebアプリURLへPOST）
+      fetch(window.location.href.split('?')[0], {
         method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          userId: detectedUserId,
-          name: name,
-          company: name,
-          regions: regions,
-          categories: categories
-        })
-      }).then(function() {
-        msgArea.style.color = "#16a34a";
-        msgArea.textContent = "登録が完了しました";
-
-        // LINEアプリ内なら少し間を置いて自動で画面を閉じる
-        setTimeout(function() {
-          if (typeof liff !== "undefined" && liff.isInClient()) {
-            liff.closeWindow();
-          } else {
-            submitBtn.disabled = false;
-          }
-        }, 600);
-      }).catch(function() {
-        submitBtn.disabled = false;
-        msgArea.style.color = "#dc2626";
-        msgArea.textContent = "送信エラーが発生しました。もう一度お試しください。";
+        body: payload
+      })
+      .then(() => {
+        alert("設定を保存しました！");
+        if (typeof liff !== "undefined" && liff.isInClient()) {
+          liff.closeWindow();
+        } else {
+          btn.disabled = false;
+          btn.textContent = "この内容で保存する";
+        }
+      })
+      .catch(() => {
+        alert("保存に失敗しました。電波の良い場所で再度お試しください。");
+        btn.disabled = false;
+        btn.textContent = "この内容で保存する";
       });
     });
+
+    initApp();
   </script>
 </body>
 </html>
