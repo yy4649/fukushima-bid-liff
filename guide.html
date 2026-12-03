@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ご利用ガイド｜入札情報LINE通知サービス</title>
+  <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px 14px 48px;
+      font-family: "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      font-size: 17px;
+      line-height: 1.65;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    .container {
+      width: 100%;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .header {
+      background-color: #1e3a8a;
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 22px 18px;
+      text-align: center;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.15);
+    }
+    .header h1 {
+      margin: 0 0 6px;
+      font-size: 23px;
+      letter-spacing: 0.04em;
+    }
+    .header p {
+      margin: 0;
+      font-size: 14px;
+      color: #dbeafe;
+    }
+    .card {
+      background-color: #ffffff;
+      border-radius: 16px;
+      padding: 20px 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 19px;
+      color: #1e3a8a;
+      border-left: 5px solid #2563eb;
+      padding-left: 10px;
+      line-height: 1.3;
+    }
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .step:last-child { margin-bottom: 0; }
+    .step-num {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background-color: #2563eb;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+    .step-text strong {
+      display: block;
+      font-size: 17px;
+      color: #0f172a;
+      margin-bottom: 2px;
+    }
+    .step-text span {
+      font-size: 15px;
+      color: #475569;
+    }
+    .price-box {
+      background-color: #eff6ff;
+      border: 2px solid #bfdbfe;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .badge-free {
+      display: inline-block;
+      background-color: #16a34a;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .price-main {
+      font-size: 24px;
+      font-weight: 700;
+      color: #1e3a8a;
+      margin: 4px 0;
+    }
+    .price-main small {
+      font-size: 15px;
+      font-weight: 400;
+    }
+    .note-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 15px;
+      color: #334155;
+    }
+    .note-list li {
+      margin-bottom: 6px;
+    }
+    .faq-item {
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+    }
+    .faq-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+      margin-bottom: 0;
+    }
+    .faq-q {
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 4px;
+      font-size: 16px;
+    }
+    .faq-q::before {
+      content: "Q. ";
+      color: #2563eb;
+      font-weight: 700;
+    }
+    .faq-a {
+      font-size: 15px;
+      color: #475569;
+      margin: 0;
+    }
+    .close-btn {
+      display: block;
+      width: 100%;
+      min-height: 54px;
+      margin-top: 20px;
+      background-color: #334155;
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>ご利用ガイド</h1>
+      <p>自治体入札情報の自動LINE通知サービス</p>
+    </div>
+
+    <!-- 1. 使い方 -->
+    <div class="card">
+      <h2>かんたん3ステップの使い方</h2>
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text">
+          <strong>「通知条件の設定」から登録</strong>
+          <span>画面下のメニュー左ボタンから、会社名・希望する自治体・希望業種を選んで「登録する」を押します。</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text">
+          <strong>新着案件を自動でLINEにお届け</strong>
+          <span>自治体のホームページを毎日自動でチェックし、ご希望に合う入札案件が公開されるとLINEに届きます。</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-text">
+          <strong>条件の変更・一時停止もいつでも可能</strong>
+          <span>同じ「通知条件の設定」画面から、自治体や業種の追加・変更、配信の一時停止がいつでも行えます。</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. 料金・無料期間 -->
+    <div class="card">
+      <h2>料金プラン・無料お試し期間</h2>
+      <div class="price-box">
+        <span class="badge-free">初回登録から1か月間 無料お試し</span>
+        <div class="price-main">月額 5,000円<small>（税込）</small></div>
+        <div style="font-size: 14px; color: #334155;">※無料期間中は料金は一切かかりません</div>
+      </div>
+      <ul class="note-list">
+        <li>無料期間終了の<strong>1週間前</strong>に、LINEにて事前案内をお送りします。</li>
+        <li>継続をご希望の場合のみ、案内に沿ってお支払い手続きをお願いいたします（勝手に課金されることはありません）。</li>
+      </ul>
+    </div>
+
+    <!-- 3. よくある質問 -->
+    <div class="card">
+      <h2>よくある質問</h2>
+      <div class="faq-item">
+        <div class="faq-q">配信はどのくらいの頻度で届きますか？</div>
+        <p class="faq-a">1日3回（朝・昼・夕）、自治体の新着情報を自動確認し、該当する案件があった場合のみLINEでお知らせします。</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">希望する自治体や業種は途中で変えられますか？</div>
+        <p class="faq-a">はい。メニュー左側の「通知条件の設定」からいつでも変更できます。</p>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">解約・停止したい場合はどうすればいいですか？</div>
+        <p class="faq-a">「通知条件の設定」から配信を停止するか、メニュー右側の「お問い合わせ」よりご連絡ください。</p>
+      </div>
+    </div>
+
+    <button type="button" class="close-btn" onclick="closeGuide()">LINE画面に戻る</button>
+  </div>
+
+  <script>
+    function closeGuide() {
+      if (typeof liff !== "undefined" && liff.isInClient()) {
+        liff.closeWindow();
+      } else {
+        window.close();
+      }
+    }
+  </script>
+</body>
+</html>
