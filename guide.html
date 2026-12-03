@@ -9,221 +9,210 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 16px 14px 48px;
+      padding: 0 0 48px;
       font-family: "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
       font-size: 17px;
       line-height: 1.65;
       background-color: #f1f5f9;
       color: #0f172a;
     }
-    .container {
-      width: 100%;
-      max-width: 640px;
-      margin: 0 auto;
-    }
     .header {
-      background-color: #1e3a8a;
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
       color: #ffffff;
-      border-radius: 16px;
-      padding: 22px 18px;
+      padding: 26px 18px 24px;
       text-align: center;
-      margin-bottom: 18px;
-      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.15);
     }
     .header h1 {
       margin: 0 0 6px;
-      font-size: 23px;
-      letter-spacing: 0.04em;
+      font-size: 22px;
+      font-weight: 700;
     }
     .header p {
       margin: 0;
       font-size: 14px;
-      color: #dbeafe;
+      opacity: 0.92;
+    }
+    .container {
+      width: 100%;
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 16px 14px 0;
     }
     .card {
       background-color: #ffffff;
       border-radius: 16px;
       padding: 20px 18px;
       margin-bottom: 16px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
     }
-    h2 {
+    .card h2 {
       margin: 0 0 14px;
       font-size: 19px;
       color: #1e3a8a;
       border-left: 5px solid #2563eb;
       padding-left: 10px;
-      line-height: 1.3;
     }
-    .step {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-    .step:last-child { margin-bottom: 0; }
-    .step-num {
-      flex-shrink: 0;
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background-color: #2563eb;
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: 2px;
-    }
-    .step-text strong {
-      display: block;
-      font-size: 17px;
-      color: #0f172a;
-      margin-bottom: 2px;
-    }
-    .step-text span {
-      font-size: 15px;
-      color: #475569;
-    }
-    .price-box {
-      background-color: #eff6ff;
-      border: 2px solid #bfdbfe;
+    .step-box {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
       border-radius: 12px;
-      padding: 16px;
-      text-align: center;
+      padding: 14px;
       margin-bottom: 12px;
     }
-    .badge-free {
+    .step-box:last-child {
+      margin-bottom: 0;
+    }
+    .step-num {
       display: inline-block;
-      background-color: #16a34a;
+      background-color: #2563eb;
       color: #ffffff;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
-      padding: 4px 12px;
+      padding: 2px 10px;
       border-radius: 999px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
-    .price-main {
-      font-size: 24px;
+    .step-title {
       font-weight: 700;
-      color: #1e3a8a;
-      margin: 4px 0;
+      font-size: 17px;
+      margin-bottom: 4px;
+      color: #0f172a;
     }
-    .price-main small {
-      font-size: 15px;
-      font-weight: 400;
-    }
-    .note-list {
+    .step-desc {
       margin: 0;
-      padding-left: 18px;
       font-size: 15px;
       color: #334155;
     }
-    .note-list li {
-      margin-bottom: 6px;
+    .info-list {
+      margin: 0;
+      padding-left: 20px;
+      font-size: 16px;
+      color: #1e293b;
+    }
+    .info-list li {
+      margin-bottom: 8px;
+    }
+    .price-box {
+      background-color: #eff6ff;
+      border: 2px solid #93c5fd;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .price-main {
+      font-size: 20px;
+      font-weight: 700;
+      color: #1e3a8a;
+      margin: 0 0 4px;
+    }
+    .price-note {
+      margin: 0;
+      font-size: 14px;
+      color: #334155;
     }
     .faq-item {
       border-bottom: 1px solid #e2e8f0;
-      padding-bottom: 12px;
-      margin-bottom: 12px;
+      padding: 12px 0;
     }
-    .faq-item:last-child {
+    .faq-item:first-of-type {
+      padding-top: 0;
+    }
+    .faq-item:last-of-type {
       border-bottom: none;
       padding-bottom: 0;
-      margin-bottom: 0;
     }
     .faq-q {
       font-weight: 700;
-      color: #0f172a;
-      margin-bottom: 4px;
       font-size: 16px;
+      color: #0f172a;
+      margin: 0 0 6px;
     }
-    .faq-q::before {
-      content: "Q. ";
+    .faq-q span {
       color: #2563eb;
-      font-weight: 700;
+      margin-right: 4px;
     }
     .faq-a {
-      font-size: 15px;
-      color: #475569;
       margin: 0;
+      font-size: 15px;
+      color: #334155;
     }
     .close-btn {
       display: block;
       width: 100%;
-      min-height: 54px;
-      margin-top: 20px;
-      background-color: #334155;
-      color: #ffffff;
-      border: none;
-      border-radius: 14px;
+      min-height: 56px;
+      margin-top: 8px;
       font-size: 18px;
       font-weight: 700;
+      color: #ffffff;
+      background-color: #334155;
+      border: none;
+      border-radius: 14px;
       cursor: pointer;
+    }
+    .close-btn:active {
+      background-color: #1e293b;
     }
   </style>
 </head>
 <body>
+  <div class="header">
+    <h1>ご利用ガイド</h1>
+    <p>自治体入札情報の自動LINE通知サービス</p>
+  </div>
+
   <div class="container">
-    <div class="header">
-      <h1>ご利用ガイド</h1>
-      <p>自治体入札情報の自動LINE通知サービス</p>
-    </div>
-
-    <!-- 1. 使い方 -->
+    <!-- 1. かんたん3ステップ -->
     <div class="card">
-      <h2>かんたん3ステップの使い方</h2>
-      <div class="step">
-        <div class="step-num">1</div>
-        <div class="step-text">
-          <strong>「通知条件の設定」から登録</strong>
-          <span>画面下のメニュー左ボタンから、会社名・希望する自治体・希望業種を選んで「登録する」を押します。</span>
-        </div>
+      <h2>はじめ方（かんたん3ステップ）</h2>
+      <div class="step-box">
+        <span class="step-num">STEP 1</span>
+        <div class="step-title">「通知条件の設定」をタップ</div>
+        <p class="step-desc">トーク画面下のメニュー左側にある青いボタン「通知条件の設定」を開きます。</p>
       </div>
-      <div class="step">
-        <div class="step-num">2</div>
-        <div class="step-text">
-          <strong>新着案件を自動でLINEにお届け</strong>
-          <span>自治体のホームページを毎日自動でチェックし、ご希望に合う入札案件が公開されるとLINEに届きます。</span>
-        </div>
+      <div class="step-box">
+        <span class="step-num">STEP 2</span>
+        <div class="step-title">希望する自治体・業種を選択</div>
+        <p class="step-desc">会社名と、受け取りたい自治体（福島市・伊達市・郡山市）および業種にチェックを入れて「保存する」を押します。</p>
       </div>
-      <div class="step">
-        <div class="step-num">3</div>
-        <div class="step-text">
-          <strong>条件の変更・一時停止もいつでも可能</strong>
-          <span>同じ「通知条件の設定」画面から、自治体や業種の追加・変更、配信の一時停止がいつでも行えます。</span>
-        </div>
+      <div class="step-box">
+        <span class="step-num">STEP 3</span>
+        <div class="step-title">あとは自動で新着が届きます</div>
+        <p class="step-desc">条件に合う新しい入札情報が公開されると、自動でLINEにお知らせが届きます。</p>
       </div>
     </div>
 
-    <!-- 2. 料金・無料期間 -->
+    <!-- 2. 対応エリア・業種 -->
     <div class="card">
-      <h2>料金プラン・無料お試し期間</h2>
-      <div class="price-box">
-        <span class="badge-free">初回登録から1か月間 無料お試し</span>
-        <div class="price-main">月額 5,000円<small>（税込）</small></div>
-        <div style="font-size: 14px; color: #334155;">※無料期間中は料金は一切かかりません</div>
-      </div>
-      <ul class="note-list">
-        <li>無料期間終了の<strong>1週間前</strong>に、LINEにて事前案内をお送りします。</li>
-        <li>継続をご希望の場合のみ、案内に沿ってお支払い手続きをお願いいたします（勝手に課金されることはありません）。</li>
+      <h2>対応している自治体・業種</h2>
+      <ul class="info-list">
+        <li><strong>対応自治体：</strong>福島市、伊達市、郡山市（順次拡大予定）</li>
+        <li><strong>対応業種：</strong>土木工事、建築工事、水道・管工事、電気・通信工事、測量・設計・コンサル、その他（維持管理・委託・物品）</li>
       </ul>
     </div>
 
-    <!-- 3. よくある質問 -->
+    <!-- 3. 料金と無料お試し期間 -->
+    <div class="card">
+      <h2>料金・無料お試し期間について</h2>
+      <div class="price-box">
+        <p class="price-main">初回1か月無料 ／ 以降 月額 5,000円（税込）</p>
+        <p class="price-note">無料期間が終了する1週間前に、LINEで事前案内をお送りします。</p>
+      </div>
+      <p class="step-desc">継続をご希望の場合のみお支払い手続きをお願いいたします（勝手に課金されることはありません）。</p>
+    </div>
+
+    <!-- 4. よくある質問 -->
     <div class="card">
       <h2>よくある質問</h2>
       <div class="faq-item">
-        <div class="faq-q">配信はどのくらいの頻度で届きますか？</div>
+        <p class="faq-q"><span>Q.</span>配信はどのくらいの頻度で届きますか？</p>
         <p class="faq-a">1日3回（朝・昼・夕）、自治体の新着情報を自動確認し、該当する案件があった場合のみLINEでお知らせします。</p>
       </div>
       <div class="faq-item">
-        <div class="faq-q">希望する自治体や業種は途中で変えられますか？</div>
+        <p class="faq-q"><span>Q.</span>希望する自治体や業種は途中で変えられますか？</p>
         <p class="faq-a">はい。メニュー左側の「通知条件の設定」からいつでも変更できます。</p>
       </div>
       <div class="faq-item">
-        <div class="faq-q">解約・停止したい場合はどうすればいいですか？</div>
+        <p class="faq-q"><span>Q.</span>解約・停止したい場合はどうすればいいですか？</p>
         <p class="faq-a">「通知条件の設定」から配信を停止するか、メニュー右側の「お問い合わせ」よりご連絡ください。</p>
       </div>
     </div>
@@ -232,11 +221,18 @@
   </div>
 
   <script>
+    const LIFF_ID = "2011925140-dikFZAsB";
+    const LINE_TALK_URL = "https://line.me/R/ti/p/@968vrzmn";
+
+    if (typeof liff !== "undefined") {
+      liff.init({ liffId: LIFF_ID }).catch(function() {});
+    }
+
     function closeGuide() {
       if (typeof liff !== "undefined" && liff.isInClient()) {
         liff.closeWindow();
       } else {
-        window.close();
+        window.location.href = LINE_TALK_URL;
       }
     }
   </script>
