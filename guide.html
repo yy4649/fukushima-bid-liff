@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ご利用ガイド｜入札情報LINE通知サービス</title>
-  <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -136,22 +135,6 @@
       font-size: 15px;
       color: #334155;
     }
-    .close-btn {
-      display: block;
-      width: 100%;
-      min-height: 56px;
-      margin-top: 8px;
-      font-size: 18px;
-      font-weight: 700;
-      color: #ffffff;
-      background-color: #334155;
-      border: none;
-      border-radius: 14px;
-      cursor: pointer;
-    }
-    .close-btn:active {
-      background-color: #1e293b;
-    }
   </style>
 </head>
 <body>
@@ -216,25 +199,6 @@
         <p class="faq-a">「通知条件の設定」から配信を停止するか、メニュー右側の「お問い合わせ」よりご連絡ください。</p>
       </div>
     </div>
-
-    <button type="button" class="close-btn" onclick="closeGuide()">LINE画面に戻る</button>
   </div>
-
-  <script>
-    const LIFF_ID = "2011925140-dikFZAsB";
-    const LINE_TALK_URL = "https://line.me/R/ti/p/@968vrzmn";
-
-    if (typeof liff !== "undefined") {
-      liff.init({ liffId: LIFF_ID }).catch(function() {});
-    }
-
-    function closeGuide() {
-      if (typeof liff !== "undefined" && liff.isInClient()) {
-        liff.closeWindow();
-      } else {
-        window.location.href = LINE_TALK_URL;
-      }
-    }
-  </script>
 </body>
 </html>
