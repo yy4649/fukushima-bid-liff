@@ -115,39 +115,11 @@
       background-color: #eff6ff;
       color: #1e3a8a;
     }
-    .check-item input[type="checkbox"],
-    .check-item input[type="radio"] {
+    .check-item input[type="checkbox"] {
       width: 24px;
       height: 24px;
       accent-color: #2563eb;
       flex-shrink: 0;
-    }
-    .status-toggle-group {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-    .status-radio {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-height: 52px;
-      border: 2px solid #cbd5e1;
-      border-radius: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      background-color: #ffffff;
-    }
-    .status-radio:has(input[value="有効"]:checked) {
-      border-color: #16a34a;
-      background-color: #f0fdf4;
-      color: #166534;
-    }
-    .status-radio:has(input[value="無効"]:checked) {
-      border-color: #dc2626;
-      background-color: #fef2f2;
-      color: #991b1b;
     }
     .submit-btn {
       width: 100%;
@@ -216,18 +188,6 @@
           </div>
         </div>
 
-        <div class="section">
-          <span class="section-title">4. LINE通知の受け取り設定</span>
-          <div class="status-toggle-group">
-            <label class="status-radio">
-              <input type="radio" name="deliveryStatus" value="有効" checked /> 配信を受け取る
-            </label>
-            <label class="status-radio">
-              <input type="radio" name="deliveryStatus" value="無効" /> 一時停止する
-            </label>
-          </div>
-        </div>
-
         <button type="submit" id="submitBtn" class="submit-btn">この内容で保存する</button>
       </form>
     </div>
@@ -278,10 +238,6 @@
           cb.checked = data.categories.includes(cb.value);
         });
       }
-      if (data.status) {
-        const radio = document.querySelector(`input[name="deliveryStatus"][value="${data.status}"]`);
-        if (radio) radio.checked = true;
-      }
 
       const banner = document.getElementById("statusBanner");
       const titleEl = document.getElementById("statusTitle");
@@ -290,7 +246,7 @@
       if (data.status === "無効") {
         banner.className = "status-banner status-paused";
         titleEl.textContent = "現在：配信停止中";
-        subEl.textContent = "再開する場合は「配信を受け取る」を選んで保存してください";
+        subEl.textContent = "ご希望の条件で保存すると配信を再開できます";
       } else {
         banner.className = "status-banner status-active";
         if (data.trialDaysLeft !== null && data.trialDaysLeft > 0) {
@@ -309,7 +265,7 @@
       const company = document.getElementById("companyName").value.trim();
       const regions = Array.from(document.querySelectorAll('input[name="region"]:checked')).map(el => el.value);
       const categories = Array.from(document.querySelectorAll('input[name="category"]:checked')).map(el => el.value);
-      const status = document.querySelector('input[name="deliveryStatus"]:checked').value;
+      const status = "有効";
 
       if (!company) {
         alert("会社名を入力してください。");
@@ -361,3 +317,5 @@
   </script>
 </body>
 </html>
+   
+        
