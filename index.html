@@ -30,18 +30,6 @@
       justify-content: space-between;
       gap: 12px;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
-    }
-    .status-active {
-      background-color: #ecfdf5;
-      border: 2px solid #6ee7b7;
-      color: #065f46;
-    }
-    .status-paused {
-      background-color: #fef2f2;
-      border: 2px solid #fca5a5;
-      color: #991b1b;
-    }
-    .status-new {
       background-color: #eff6ff;
       border: 2px solid #93c5fd;
       color: #1e3a8a;
@@ -150,16 +138,16 @@
 </head>
 <body>
   <div class="container">
-    <div id="statusBanner" class="status-banner status-new">
+    <div id="statusBanner" class="status-banner">
       <div>
-        <span id="statusTitle" class="status-title">新規登録（1か月無料お試し）</span>
-        <span id="statusSub" class="status-sub">条件を選んで「保存する」を押してください</span>
+        <span id="statusTitle" class="status-title">新規登録・条件変更（1か月無料お試し）</span>
+        <span id="statusSub" class="status-sub">条件を選んで「この内容で保存する」を押してください</span>
       </div>
     </div>
 
     <div class="card">
       <h1>通知条件の設定</h1>
-      <div id="loadingMsg" class="loading-text">登録情報を確認しています...</div>
+      <div id="loadingMsg" class="loading-text">LINE情報を確認しています...</div>
 
       <form id="settingsForm">
         <div class="section">
@@ -195,6 +183,7 @@
 
   <script>
     const LIFF_ID = "2011925140-dikFZAsB";
+    const GAS_URL = "https://script.google.com/macros/s/AKfycbyhXLZcsZSJdOuzFhtx2caxetHPAPQQ-VvNWNcF83FEB32QqNdf5WwtV6u6IVKBm18q/exec";
     let currentUserId = "";
 
     async function initApp() {
@@ -207,55 +196,10 @@
         }
         const profile = await liff.getProfile();
         currentUserId = profile.userId;
-
-        google.script.run
-          .withSuccessHandler(function(res) {
-            loadingEl.style.display = "none";
-            if (res && res.found) {
-              applyExistingData(res);
-            }
-          })
-          .withFailureHandler(function() {
-            loadingEl.style.display = "none";
-          })
-          .getUserProfile(currentUserId);
       } catch (err) {
+        // 画面はそのまま操作できるよう続行
+      } finally {
         loadingEl.style.display = "none";
-      }
-    }
-
-    function applyExistingData(data) {
-      if (data.company) {
-        document.getElementById("companyName").value = data.company;
-      }
-      if (Array.isArray(data.regions)) {
-        document.querySelectorAll('input[name="region"]').forEach(cb => {
-          cb.checked = data.regions.includes(cb.value);
-        });
-      }
-      if (Array.isArray(data.categories)) {
-        document.querySelectorAll('input[name="category"]').forEach(cb => {
-          cb.checked = data.categories.includes(cb.value);
-        });
-      }
-
-      const banner = document.getElementById("statusBanner");
-      const titleEl = document.getElementById("statusTitle");
-      const subEl = document.getElementById("statusSub");
-
-      if (data.status === "無効") {
-        banner.className = "status-banner status-paused";
-        titleEl.textContent = "現在：配信停止中";
-        subEl.textContent = "ご希望の条件で保存すると配信を再開できます";
-      } else {
-        banner.className = "status-banner status-active";
-        if (data.trialDaysLeft !== null && data.trialDaysLeft > 0) {
-          titleEl.textContent = `配信中（無料お試し：残り ${data.trialDaysLeft} 日）`;
-          subEl.textContent = `登録日：${data.regDate}`;
-        } else {
-          titleEl.textContent = "現在：配信有効（稼働中）";
-          subEl.textContent = data.regDate ? `登録日：${data.regDate}` : "ご希望の条件で新着をお届けしています";
-        }
       }
     }
 
@@ -279,16 +223,19 @@
         alert("希望する業種を1つ以上選んでください。");
         return;
       }
+      if (!currentUserId) {
+        alert("LINEのユーザー情報を取得できませんでした。一度画面を閉じて開き直してください。");
+        return;
+      }
 
       const btn = document.getElementById("submitBtn");
       btn.disabled = true;
       btn.textContent = "保存しています...";
 
-      const webAppUrl = window.location.href.split("?")[0];
-      fetch(webAppUrl, {
+      fetch(GAS_URL, {
         method: "POST",
         mode: "no-cors",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({
           userId: currentUserId,
           company: company,
@@ -317,5 +264,7 @@
   </script>
 </body>
 </html>
-   
-        
+
+       
+
+     
