@@ -21,7 +21,6 @@
       max-width: 640px;
       margin: 0 auto;
     }
-    /* 上部ステータス表示カード */
     .status-banner {
       border-radius: 16px;
       padding: 16px 18px;
@@ -105,6 +104,7 @@
       border: 2px solid #cbd5e1;
       border-radius: 12px;
       background-color: #ffffff;
+      color: #0f172a;
       cursor: pointer;
       font-size: 18px;
       font-weight: 600;
@@ -152,18 +152,20 @@
     .submit-btn {
       width: 100%;
       min-height: 60px;
+      padding: 12px 16px;
       margin-top: 8px;
       font-size: 20px;
       font-weight: 700;
+      background-color: #16a34a;
       color: #ffffff;
-      background-color: #2563eb;
       border: none;
       border-radius: 14px;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+      box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
     }
     .submit-btn:disabled {
       background-color: #94a3b8;
+      cursor: not-allowed;
       box-shadow: none;
     }
     .loading-text {
@@ -176,7 +178,6 @@
 </head>
 <body>
   <div class="container">
-    <!-- 上部ステータス表示 -->
     <div id="statusBanner" class="status-banner status-new">
       <div>
         <span id="statusTitle" class="status-title">新規登録（1か月無料お試し）</span>
@@ -189,13 +190,11 @@
       <div id="loadingMsg" class="loading-text">登録情報を確認しています...</div>
 
       <form id="settingsForm">
-        <!-- 1. 会社名 -->
         <div class="section">
           <label class="section-title" for="companyName">1. 会社名（または屋号）</label>
           <input type="text" id="companyName" class="text-input" placeholder="例：〇〇建設株式会社" required />
         </div>
 
-        <!-- 2. 希望地域 -->
         <div class="section">
           <span class="section-title">2. 希望する自治体（複数選択可）</span>
           <div class="check-list">
@@ -205,7 +204,6 @@
           </div>
         </div>
 
-        <!-- 3. 希望業種 -->
         <div class="section">
           <span class="section-title">3. 希望する業種（複数選択可）</span>
           <div class="check-list">
@@ -218,7 +216,6 @@
           </div>
         </div>
 
-        <!-- 4. 配信状態 -->
         <div class="section">
           <span class="section-title">4. LINE通知の受け取り設定</span>
           <div class="status-toggle-group">
@@ -251,7 +248,6 @@
         const profile = await liff.getProfile();
         currentUserId = profile.userId;
 
-        // サーバー側から既存の登録情報を取得して画面に反映
         google.script.run
           .withSuccessHandler(function(res) {
             loadingEl.style.display = "none";
@@ -263,7 +259,6 @@
             loadingEl.style.display = "none";
           })
           .getUserProfile(currentUserId);
-
       } catch (err) {
         loadingEl.style.display = "none";
       }
@@ -288,7 +283,6 @@
         if (radio) radio.checked = true;
       }
 
-      // 上部ステータス表示の更新
       const banner = document.getElementById("statusBanner");
       const titleEl = document.getElementById("statusTitle");
       const subEl = document.getElementById("statusSub");
@@ -334,18 +328,18 @@
       btn.disabled = true;
       btn.textContent = "保存しています...";
 
-      const payload = JSON.stringify({
-        userId: currentUserId,
-        company: company,
-        regions: regions,
-        categories: categories,
-        status: status
-      });
-
-      // Apps ScriptのdoPostへ直接送信（または同じWebアプリURLへPOST）
-      fetch(window.location.href.split('?')[0], {
+      const webAppUrl = window.location.href.split("?")[0];
+      fetch(webAppUrl, {
         method: "POST",
-        body: payload
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          userId: currentUserId,
+          company: company,
+          regions: regions,
+          categories: categories,
+          status: status
+        })
       })
       .then(() => {
         alert("設定を保存しました！");
