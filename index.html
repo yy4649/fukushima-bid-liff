@@ -183,8 +183,39 @@
 
   <script>
     const LIFF_ID = "2011925140-dikFZAsB";
-    const GAS_URL = "https://script.google.com/macros/s/AKfycbyd9lwEfcq-mzbrzzj-by5CUW47kraPnbWi353KSuedEMWncT_a8u3CxoTFZwIEnh-n/exec";
+    const GAS_URL = "https://script.google.com/macros/s/AKfycbyhXLZcsZSJdOuzFhtx2caxetHPAPQQ-VvNWNcF83FEB32QqNdf5WwtV6u6IVKBm18q/exec";
     let currentUserId = "";
+
+    function applySavedProfile(profile) {
+      if (!profile || !profile.found) return;
+
+      if (profile.company) {
+        document.getElementById("companyName").value = profile.company;
+      }
+
+      const savedRegions = Array.isArray(profile.regions) ? profile.regions : [];
+      document.querySelectorAll('input[name="region"]').forEach(cb => {
+        cb.checked = savedRegions.includes(cb.value);
+      });
+
+      const savedCategories = Array.isArray(profile.categories) ? profile.categories : [];
+      document.querySelectorAll('input[name="category"]').forEach(cb => {
+        cb.checked = savedCategories.includes(cb.value);
+      });
+    }
+
+    async function loadSavedProfile(userId) {
+      if (!userId) return;
+      try {
+        const url = `${GAS_URL}?action=profile&userId=${encodeURIComponent(userId)}`;
+        const res = await fetch(url, { method: "GET" });
+        if (!res.ok) return;
+        const data = await res.json();
+        applySavedProfile(data);
+      } catch (err) {
+        // 読み込み失敗時も画面操作は妨げない
+      }
+    }
 
     async function initApp() {
       const loadingEl = document.getElementById("loadingMsg");
@@ -196,6 +227,7 @@
         }
         const profile = await liff.getProfile();
         currentUserId = profile.userId;
+        await loadSavedProfile(currentUserId);
       } catch (err) {
         // 画面はそのまま操作できるよう続行
       } finally {
@@ -264,7 +296,6 @@
   </script>
 </body>
 </html>
-
        
 
      
